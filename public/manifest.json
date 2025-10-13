@@ -1,0 +1,88 @@
+{
+  "name": "Civil Rights Tool - Professional Platform",
+  "short_name": "Civil Rights Tool",
+  "description": "Comprehensive AI-powered platform for civil rights advocacy, featuring real-time incident reporting, advanced analytics, and community organizing tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "categories": ["news", "social", "government", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Report Incident",
+      "short_name": "Report",
+      "description": "Quickly report a civil rights violation",
+      "url": "/incident-report",
+      "icons": [
+        {
+          "src": "/shortcut-report.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "View Analytics",
+      "short_name": "Analytics",
+      "description": "View civil rights data and insights",
+      "url": "/analytics",
+      "icons": [
+        {
+          "src": "/shortcut-analytics.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Organize Campaign",
+      "short_name": "Organize",
+      "description": "Create and manage campaigns",
+      "url": "/organize",
+      "icons": [
+        {
+          "src": "/shortcut-organize.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Civil Rights Tool Dashboard"
+    },
+    {
+      "src": "/screenshot-narrow.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Incident Reporting on Mobile"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "lang": "en-US",
+  "dir": "ltr",
+  "scope": "/",
+  "id": "civil-rights-tool"
+}

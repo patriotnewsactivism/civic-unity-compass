@@ -11,6 +11,10 @@ import News from "./pages/News";
 import Documents from "./pages/Documents";
 import Toolkits from "./pages/Toolkits";
 import FOIARequest from "./pages/FOIARequest";
+import Profile from "./pages/Profile";
+import Analytics from "./pages/Analytics";
+import IncidentReport from "./pages/IncidentReport";
+import Organize from "./pages/Organize";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +34,10 @@ const App = () => (
           <Route path="/documents" element={<Documents />} />
           <Route path="/toolkits" element={<Toolkits />} />
           <Route path="/foia" element={<FOIARequest />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/incident-report" element={<IncidentReport />} />
+          <Route path="/organize" element={<Organize />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
