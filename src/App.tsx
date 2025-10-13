@@ -4,6 +4,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Auth from "./pages/Auth";
+import Map from "./pages/Map";
+import Cases from "./pages/Cases";
+import News from "./pages/News";
+import Documents from "./pages/Documents";
+import Toolkits from "./pages/Toolkits";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -16,6 +22,12 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/map" element={<Map />} />
+          <Route path="/cases" element={<Cases />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/documents" element={<Documents />} />
+          <Route path="/toolkits" element={<Toolkits />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
