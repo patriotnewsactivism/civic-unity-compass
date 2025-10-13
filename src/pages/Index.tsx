@@ -232,6 +232,36 @@ const Index = () => {
                 </p>
               </CardContent>
             </Card>
+
+            <Card className="hover:shadow-lg transition-shadow border-2 border-accent/20">
+              <CardHeader>
+                <Brain className="h-10 w-10 text-accent mb-2" />
+                <CardTitle>AI Legal Assistant</CardTitle>
+                <CardDescription>
+                  GPT-powered legal research and analysis
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Advanced AI research, case outcome prediction, and document analysis for civil rights law.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <Target className="h-10 w-10 text-primary mb-2" />
+                <CardTitle>PWA Mobile Ready</CardTitle>
+                <CardDescription>
+                  Install as native mobile app
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Offline capability, push notifications, and native mobile experience.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
