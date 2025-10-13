@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Scale, Map, FileText, Newspaper, Briefcase, User, LogOut } from "lucide-react";
+import { Scale, Map, FileText, Newspaper, Briefcase, User, LogOut, ScrollText } from "lucide-react";
 import { useEffect, useState } from "react";
 import { User as SupabaseUser } from "@supabase/supabase-js";
 
@@ -56,6 +56,10 @@ const Navigation = () => {
           <Link to="/toolkits" className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
             <Briefcase className="h-4 w-4" />
             <span className="hidden md:inline">Toolkits</span>
+          </Link>
+          <Link to="/foia" className="flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors">
+            <ScrollText className="h-4 w-4" />
+            <span className="hidden md:inline">FOIA</span>
           </Link>
           
           {user ? (
