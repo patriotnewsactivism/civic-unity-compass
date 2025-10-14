@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Link } from "react-router-dom";
 import {
   Scale, Map, FileText, Newspaper, Briefcase, Users, Shield,
-  BarChart3, AlertTriangle, ScrollText, User, Target, Zap
+  BarChart3, AlertTriangle, ScrollText, User, Target, Zap, Brain
 } from "lucide-react";
 
 const Index = () => {
