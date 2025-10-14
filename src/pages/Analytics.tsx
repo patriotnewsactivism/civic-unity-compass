@@ -6,6 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
+import AIAnalyticsDashboard from '@/components/AIAnalyticsDashboard';
+import ProfessionalReporting from '@/components/ProfessionalReporting';
+import CaseManagement from '@/components/CaseManagement';
+import TeamCollaboration from '@/components/TeamCollaboration';
+import SubscriptionManager from '@/components/SubscriptionManager';
 import {
   LineChart, Line, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer
@@ -13,7 +18,8 @@ import {
 import {
   TrendingUp, TrendingDown, AlertTriangle, Scale, MapPin, Users,
   Calendar, Target, Activity, BarChart3, PieChart as PieChartIcon,
-  LineChart as LineChartIcon, Filter, Download, RefreshCw
+  LineChart as LineChartIcon, Filter, Download, RefreshCw, Crown,
+  Brain, FileText, Briefcase, CreditCard, CheckCircle
 } from "lucide-react";
 
 // Mock data for comprehensive analytics
@@ -93,6 +99,7 @@ const Analytics = () => {
   const [selectedMetric, setSelectedMetric] = useState('all');
   const [isLoading, setIsLoading] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(new Date());
+  const [isPremium, setIsPremium] = useState(false); // Simulate subscription status
 
   const handleRefreshData = () => {
     setIsLoading(true);
@@ -121,9 +128,9 @@ const Analytics = () => {
       <div className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold mb-2">Civil Rights Analytics</h1>
+            <h1 className="text-3xl font-bold mb-2">Civil Rights Analytics & Intelligence</h1>
             <p className="text-muted-foreground">
-              AI-powered insights and bias detection across civil rights data
+              Advanced AI-powered insights for civil rights advocacy and case management
             </p>
           </div>
           <div className="flex gap-2">
@@ -147,16 +154,41 @@ const Analytics = () => {
               <Download className="h-4 w-4 mr-2" />
               Export
             </Button>
+            {!isPremium && (
+              <Button
+                onClick={() => setIsPremium(true)}
+                className="gap-2"
+              >
+                <Crown className="w-4 h-4" />
+                Unlock Premium
+              </Button>
+            )}
           </div>
         </div>
 
         <Tabs defaultValue="overview" className="w-full">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full max-w-4xl grid-cols-6">
             <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="trends">Trends</TabsTrigger>
-            <TabsTrigger value="geographic">Geographic</TabsTrigger>
-            <TabsTrigger value="bias-detection">AI Bias Detection</TabsTrigger>
-            <TabsTrigger value="predictions">Predictive</TabsTrigger>
+            <TabsTrigger value="ai-analytics" className="gap-2">
+              <Brain className="w-4 h-4" />
+              AI Analytics
+            </TabsTrigger>
+            <TabsTrigger value="reporting" className="gap-2">
+              <FileText className="w-4 h-4" />
+              Reporting
+            </TabsTrigger>
+            <TabsTrigger value="cases" className="gap-2">
+              <Briefcase className="w-4 h-4" />
+              Cases
+            </TabsTrigger>
+            <TabsTrigger value="team" className="gap-2">
+              <Users className="w-4 h-4" />
+              Team
+            </TabsTrigger>
+            <TabsTrigger value="subscription" className="gap-2">
+              <CreditCard className="w-4 h-4" />
+              Subscription
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
@@ -476,7 +508,87 @@ const Analytics = () => {
               </CardContent>
             </Card>
           </TabsContent>
+
+          <TabsContent value="ai-analytics" className="mt-8">
+            <AIAnalyticsDashboard isPremium={isPremium} />
+          </TabsContent>
+
+          <TabsContent value="reporting" className="mt-8">
+            <ProfessionalReporting isPremium={isPremium} />
+          </TabsContent>
+
+          <TabsContent value="cases" className="mt-8">
+            <CaseManagement isPremium={isPremium} />
+          </TabsContent>
+
+          <TabsContent value="team" className="mt-8">
+            <TeamCollaboration isPremium={isPremium} />
+          </TabsContent>
+
+          <TabsContent value="subscription" className="mt-8">
+            <SubscriptionManager />
+          </TabsContent>
         </Tabs>
+
+        {!isPremium && (
+          <Card className="mt-8 bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Crown className="w-6 h-6 text-primary" />
+                Unlock the Full Power of Civil Rights Intelligence
+              </CardTitle>
+              <CardDescription className="text-base">
+                Get access to advanced AI analytics, professional reporting, team collaboration,
+                and comprehensive case management tools designed for serious civil rights advocacy.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-3 gap-6 mb-6">
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <Brain className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold mb-2">AI-Powered Insights</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Predictive analytics, bias detection, and real-time sentiment monitoring
+                  </p>
+                </div>
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <FileText className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold mb-2">Professional Reports</h3>
+                  <p className="text-sm text-muted-foreground">
+                    PDF/Word exports, custom templates, and legal document generation
+                  </p>
+                </div>
+                <div className="text-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <Users className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-semibold mb-2">Team Coordination</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Secure messaging, task management, and role-based permissions
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-center">
+                <Button
+                  size="lg"
+                  onClick={() => setIsPremium(true)}
+                  className="gap-2"
+                >
+                  <Crown className="w-5 h-5" />
+                  Start Professional Trial
+                </Button>
+                <p className="text-sm text-muted-foreground mt-2">
+                  14-day free trial • No credit card required • Cancel anytime
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   );
