@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { scanner_data } from "../data/scanner_data";
+import LivePoliceMonitor from "@/components/LivePoliceMonitor";
 import { MapPin, Phone, Mail, ExternalLink, AlertTriangle, Shield, Users, FileText } from "lucide-react";
 
 // Comprehensive state data with civil rights information
@@ -487,117 +488,7 @@ const Map = () => {
           </TabsContent>
 
           <TabsContent value="monitor" className="mt-6">
-            <div className="grid lg:grid-cols-2 gap-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <MapPin className="h-5 w-5" />
-                    Police Activity Monitor
-                  </CardTitle>
-                  <CardDescription>
-                    Real-time monitoring of police activity and incidents
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-2">
-                      <Input
-                        placeholder="Search by location..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                      />
-                      <Button>Search</Button>
-                    </div>
-                    
-                    <div className="space-y-3">
-                      <div className="border rounded p-3">
-                        <div className="flex items-center justify-between mb-2">
-                          <Badge className="bg-red-500">Active Incident</Badge>
-                          <span className="text-xs text-muted-foreground">2 min ago</span>
-                        </div>
-                        <div className="text-sm">
-                          <div className="font-medium">Traffic Stop - Downtown LA</div>
-                          <div className="text-muted-foreground">
-                            Multiple units responding to traffic incident
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="border rounded p-3">
-                        <div className="flex items-center justify-between mb-2">
-                          <Badge className="bg-yellow-500">Investigation</Badge>
-                          <span className="text-xs text-muted-foreground">15 min ago</span>
-                        </div>
-                        <div className="text-sm">
-                          <div className="font-medium">Complaint Filed - Oakland PD</div>
-                          <div className="text-muted-foreground">
-                            Excessive force complaint under investigation
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="border rounded p-3">
-                        <div className="flex items-center justify-between mb-2">
-                          <Badge className="bg-green-500">Resolved</Badge>
-                          <span className="text-xs text-muted-foreground">1 hour ago</span>
-                        </div>
-                        <div className="text-sm">
-                          <div className="font-medium">Community Meeting - San Francisco</div>
-                          <div className="text-muted-foreground">
-                            Police accountability meeting concluded
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Scanner Feeds</CardTitle>
-                  <CardDescription>
-                    Live police scanner audio feeds
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="border rounded p-3">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium">LAPD Central Division</span>
-                        <Badge className="bg-green-500">Live</Badge>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button size="sm">▶ Listen</Button>
-                        <span className="text-sm text-muted-foreground">154 listeners</span>
-                      </div>
-                    </div>
-
-                    <div className="border rounded p-3">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium">NYPD Manhattan South</span>
-                        <Badge className="bg-green-500">Live</Badge>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button size="sm">▶ Listen</Button>
-                        <span className="text-sm text-muted-foreground">89 listeners</span>
-                      </div>
-                    </div>
-
-                    <div className="border rounded p-3">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium">Chicago PD District 1</span>
-                        <Badge className="bg-green-500">Live</Badge>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button size="sm">▶ Listen</Button>
-                        <span className="text-sm text-muted-foreground">67 listeners</span>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            <LivePoliceMonitor />
           </TabsContent>
         </Tabs>
       </div>
